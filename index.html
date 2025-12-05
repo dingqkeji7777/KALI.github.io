@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>财神十三张免洗鬼牌辅助</title>
+    <style>
+        /* 应用标题栏样式 */
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+            padding: 10px 20px;
+            color: white;
+            -webkit-app-region: drag;
+        }
+        
+        .app-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .window-controls {
+            display: flex;
+            gap: 10px;
+            -webkit-app-region: no-drag;
+        }
+        
+        .control-btn {
+            width: 25px;
+            height: 25px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            padding: 0;
+        }
+        
+        .min-btn {
+            background-color: #f39c12;
+        }
+        
+        .max-btn {
+            background-color: #27ae60;
+        }
+        
+        .close-btn {
+            background-color: #e74c3c;
+        }
+        
+        .control-btn:hover {
+            opacity: 0.8;
+        }
+        /* 色彩系统 - 金渐层橙色调与科技感风格 */
+        :root {
+            /* 金渐层主色调 */
+            --gold-light: #f39c12;
+            --gold-medium: #e67e22;
+            --gold-dark: #d35400;
+            
+            /* 科技感中性色 */
+            --tech-dark: #34495e;
+            --tech-silver: #bdc3c7;
+            --tech-light: #ecf0f1;
+            
+            /* 强调色 */
+            --tech-blue: #3498db;
+            --tech-purple: #9b59b6;
+            
+            /* 功能色 */
+            --success: #27ae60;
+            --error: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            
+            /* 背景色 */
+            --bg-dark: #1a1a1a;
+            --bg-medium: #2c3e50;
+            --bg-light: #34495e;
+        }
+        
+        /* 全局重置和基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-medium) 50%, var(--bg-light) 100%);
+            color: var(--tech-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* 添加科技感背景装饰 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(243, 156, 18, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* 容器样式 - 半透明玻璃态效果 */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .container:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 头部样式 - 金渐层渐变 */
+        .header {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-medium) 50%, var(--gold-dark) 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 头部科技感装饰 */
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.1) 10px, rgba(255, 255, 255, 0.1) 20px);
+            pointer-events: none;
+        }
+        
+        /* 内容区域布局 */
+        .content {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        /* 区块标题 - 金橙色渐变 */
+        .section-title {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-dark) 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .section-title:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 区块内容 - 半透明玻璃态效果 */
+        .section-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 行样式 */
+        .row {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* 标签样式 */
+        label {
+            color: var(--tech-silver);
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        /* 复选框组样式 */
+        .checkbox-group {
+            margin-bottom: 18px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-group label:hover {
+            color: var(--gold-light);
+        }
+        
+        /* 滑块容器样式 */
+        .slider-container {
+            margin-bottom: 15px;
+        }
+        
+        .slider-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        /* 滑块样式优化 */
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="range"]:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 滑块轨道样式 */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        input[type="range"]::-moz-range-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 按钮组样式 */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* 按钮样式 - 金橙色渐变 */
+        button {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-medium));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 按钮悬停效果 */
+        button:hover {
+            background: linear-gradient(135deg, var(--gold-medium), var(--gold-dark));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 按钮点击效果 */
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 按钮发光效果 */
+        button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+        
+        button:hover::before {
+            transform: scale(1);
+        }
+        
+        /* 禁用状态 */
+        button:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* 下拉选择框样式 */
+        select {
+            width: 100%;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--tech-silver);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        select:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--gold-light);
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: var(--gold-medium);
+            box-shadow: 0 0 0 2px rgba(243, 156, 18, 0.2);
+        }
+        
+        /* 状态项样式 */
+        .status-item {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--tech-silver);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .status-item span {
+            color: var(--gold-light);
+            font-weight: bold;
+        }
+        
+        /* JavaScript注入配置样式 */
+        .injection-section {
+            margin-bottom: 20px;
+        }
+        
+        /* 注入状态显示样式 */
+        .injection-status {
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .injection-status.success {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.2), rgba(39, 174, 96, 0.1));
+            border-color: var(--success);
+            color: var(--success);
+            box-shadow: 0 0 20px rgba(39, 174, 96, 0.2);
+        }
+        
+        .injection-status.injecting {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(52, 152, 219, 0.1));
+            border-color: var(--info);
+            color: var(--info);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.2);
+        }
+        
+        .injection-status.idle {
+            background: linear-gradient(135deg, rgba(189, 195, 199, 0.2), rgba(189, 195, 199, 0.1));
+            border-color: var(--tech-silver);
+            color: var(--tech-silver);
+        }
+        
+        .injection-status.failed {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(231, 76, 60, 0.1));
+            border-color: var(--error);
+            color: var(--error);
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.2);
+        }
+        
+        /* 进度容器样式 */
+        .progress-container {
+            margin-bottom: 20px;
+        }
+        
+        /* 进度条样式 - 金橙色渐变 */
+        .progress-bar {
+            width: 100%;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 进度条填充 - 金橙色渐变 */
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-medium), var(--gold-dark));
+            border-radius: 20px;
+            transition: width 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 进度条发光效果 */
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShine 2s infinite;
+        }
+        
+        @keyframes progressShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* 进度文本样式 */
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        /* 注入按钮组样式 */
+        .injection-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        /* 注入状态项样式 */
+        .injection-status-item {
+            color: var(--gold-light);
+            font-weight: bold;
+        }
+        
+        /* 通知样式优化 */
+        #notification {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-medium));
+            color: white;
+            border: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 加载状态指示器样式优化 */
+        #loading {
+            background: rgba(52, 73, 94, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+            
+            .button-group,
+            .injection-buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 自定义标题栏 -->
+        <div class="app-header">
+            <div class="app-title">财神十三张免洗鬼牌辅助</div>
+            <div class="window-controls">
+                <button class="control-btn min-btn" id="minimizeBtn">−</button>
+                <button class="control-btn max-btn" id="maximizeBtn">□</button>
+                <button class="control-btn close-btn" id="closeBtn">×</button>
+            </div>
+        </div>
+        
+        <div class="header">财神十三张免洗鬼牌辅助</div>
+        
+        <div class="content">
+            <!-- 左侧空列 -->
+            <div></div>
+            
+            <!-- 右侧内容 -->
+            <div>
+                <div class="row">
+                    <label>启动服务器连接：</label>
+                    <input type="range" id="serverConnection" min="0" max="1" value="0.55">
+                </div>
+                <div class="row">
+                    <label>链接API：</label>
+                    <input type="range" id="apiConnection" min="0" max="1" value="0.45">
+                </div>
+                <div class="row">
+                    <label>注入JavaScript：</label>
+                    <input type="range" id="jsInjection" min="0" max="1" value="0">
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section-title">模式选择</div>
+            <div class="section-content">
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="selfRoomMode" checked> 自建房模式</label>
+                    <label><input type="checkbox" id="superMode"> 超级模式</label>
+                    <label><input type="checkbox" id="ultimateMode"> 终极模式</label>
+                </div>
+                <div class="row">
+                    <label for="riskLevel">风险等级：</label>
+                    <select id="riskLevel">
+                        <option value="low">low</option>
+                        <option value="normal">normal</option>
+                        <option value="high">high</option>
+                        <option value="extreme">extreme</option>
+                        <option value="ultimate" selected>ultimate</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section-title">配置参数</div>
+            <div class="section-content">
+                <div class="slider-container">
+                    <label>伪装概率：<span id="disguiseRateValue">0.01%</span> (0-100%)</label>
+                    <input type="range" id="disguiseRate" min="0" max="1" step="0.001" value="0.01">
+                </div>
+                <div class="slider-container">
+                    <label>好牌概率：<span id="goodHandProbValue">25.0%</span> (0-50%)</label>
+                    <input type="range" id="goodHandProb" min="0" max="0.5" step="0.001" value="0.25">
+                </div>
+                <div class="slider-container">
+                    <label>鬼牌概率：<span id="jokerProbValue">25%</span> (0-50%)</label>
+                    <input type="range" id="jokerProb" min="0" max="0.5" step="0.001" value="0.25">
+                </div>
+                <div class="slider-container">
+                    <label>连胜概率：<span id="consecutiveLimitValue">2</span> (1-3)</label>
+                    <input type="range" id="consecutiveLimit" min="1" max="3" value="2">
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section-title">一键配置</div>
+            <div class="section-content">
+                <div class="button-group">
+                    <button id="maxWinRateBtn">最高胜率模式</button>
+                    <button id="ultimateWinRateBtn">终极胜率模式</button>
+                </div>
+                <button id="resetBtn">重置</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section-title">JavaScript注入配置</div>
+            <div class="section-content">
+                <div class="injection-section">
+                    <div class="injection-status failed" id="injectionStatus">JavaScript注入连接失败</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="injectionProgressBar">
+                            <div class="progress-fill" id="injectionProgressFill" style="width: 0%;"></div>
+                            <div class="progress-text" id="injectionProgressText">0%</div>
+                        </div>
+                    </div>
+                    <div class="button-group injection-buttons">
+                        <button id="oneClickInjectBtn" class="primary">Javascript注入</button>
+                        <button id="closeInjectionBtn">点击关闭注入</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section-title">状态信息</div>
+            <div class="section-content">
+                <div class="status-item" id="miniProgramStatusItem">Mini Program连接状态：<span id="connectionStatus">connected</span></div>
+                <div class="status-item" id="winRateStatusItem">胜率修正状态：<span id="winRateStatus">Revised</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 通知区域 -->
+    <div id="notification" style="
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 10px 20px;
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        opacity: 0;
+        transform: translateY(-20px);
+    "></div>
+    
+    <!-- 加载状态指示器 -->
+    <div id="loading" style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 15px 30px;
+        border-radius: 5px;
+        z-index: 1001;
+        display: none;
+    ">
+        加载中...
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/status_monitor.js"></script>
+    <script src="js/injection_config.js"></script>
+    <script src="js/game_assist.js"></script>
+    <script src="js/target_app.js"></script>
+    <script src="js/wechat.js"></script>
+    <script>
+        // 应用控制 - Electron支持
+        function setupElectronControls() {
+            // 检查是否在Electron环境中
+            const isElectron = typeof window.electronAPI !== 'undefined';
+            
+            if (isElectron) {
+                // 窗口控制按钮事件
+                const minimizeBtn = document.getElementById('minimizeBtn');
+                const maximizeBtn = document.getElementById('maximizeBtn');
+                const closeBtn = document.getElementById('closeBtn');
+                
+                if (minimizeBtn) {
+                    minimizeBtn.addEventListener('click', () => {
+                        window.electronAPI.minimize();
+                    });
+                }
+                
+                if (maximizeBtn) {
+                    maximizeBtn.addEventListener('click', () => {
+                        window.electronAPI.maximize();
+                    });
+                }
+                
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        window.electronAPI.close();
+                    });
+                }
+                
+                // 修改配置管理，使用Electron的配置存储
+                const originalConfig = window.Config;
+                window.Config = {
+                    ...originalConfig,
+                    
+                    // 重写加载配置方法
+                    load: function() {
+                        try {
+                            // 从Electron存储加载配置
+                            const electronConfig = window.electronAPI.getConfig();
+                            if (electronConfig) {
+                                this.currentConfig = electronConfig;
+                            } else {
+                                this.currentConfig = { ...this.defaultConfig };
+                                this.save();
+                            }
+                        } catch (e) {
+                            console.error('加载配置失败:', e);
+                            this.currentConfig = { ...this.defaultConfig };
+                            this.notifyError('加载配置失败，已使用默认配置');
+                        }
+                    },
+                    
+                    // 重写保存配置方法
+                    save: function() {
+                        try {
+                            // 保存到Electron存储
+                            window.electronAPI.saveConfig(this.currentConfig);
+                        } catch (e) {
+                            console.error('保存配置失败:', e);
+                            this.notifyError('保存配置失败，请检查应用权限');
+                        }
+                    }
+                };
+                
+                console.log('Electron环境已检测到，已启用Electron支持');
+            } else {
+                // 非Electron环境，隐藏自定义标题栏
+                const appHeader = document.querySelector('.app-header');
+                if (appHeader) {
+                    appHeader.style.display = 'none';
+                }
+                console.log('非Electron环境，使用默认配置管理');
+            }
+        }
+        
+        // 初始化配置
+        setupElectronControls();
+        Config.load();
+        
+        // 绑定事件
+        // 为服务器连接、API连接和JavaScript注入添加读取条效果和连接状态提示
+        // 为滑块容器添加读取条效果
+        function addLoadingEffect(container) {
+            // 创建读取条元素
+            const loadingBar = document.createElement('div');
+            loadingBar.className = 'loading-bar';
+            loadingBar.style.cssText = `
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 0%;
+                background-color: rgba(52, 152, 219, 0.3);
+                transition: width 0.3s ease;
+                pointer-events: none;
+                z-index: 10;
+            `;
+            container.style.position = 'relative';
+            container.style.overflow = 'hidden';
+            container.appendChild(loadingBar);
+            
+            // 模拟加载过程
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                loadingBar.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingBar.remove();
+                    }, 300);
+                }
+            }, 50);
+        }
+        
+        const serviceSliders = ['serverConnection', 'apiConnection', 'jsInjection'];
+        serviceSliders.forEach(sliderId => {
+            const slider = document.getElementById(sliderId);
+            if (slider) {
+                // 添加加载状态样式
+                slider.style.transition = 'all 0.3s ease';
+                
+                slider.addEventListener('input', function() {
+                    // 显示正在连接状态
+                    let label = '';
+                    switch(sliderId) {
+                        case 'serverConnection':
+                            label = '服务器连接';
+                            break;
+                        case 'apiConnection':
+                            label = 'API连接';
+                            break;
+                        case 'jsInjection':
+                            label = 'JavaScript注入';
+                            break;
+                        default:
+                            label = sliderId;
+                    }
+                    
+                    // 添加读取条效果到父容器
+                    const container = this.parentElement;
+                    addLoadingEffect(container);
+                    
+                    // 显示连接中提示
+                    Utils.showNotification(`${label}连接中...`, 'info');
+                    
+                    // 改变滑块样式
+                    this.style.opacity = '0.7';
+                    this.style.cursor = 'wait';
+                    
+                    // 模拟连接延迟
+                    setTimeout(() => {
+                        Config.set(sliderId, this.value);
+                        
+                        // 恢复正常状态
+                        this.style.opacity = '1';
+                        this.style.cursor = 'pointer';
+                        
+                        // 显示连接结果
+                        let isConnected = false;
+                        let successMessage = '';
+                        let errorMessage = '';
+                        
+                        // 根据不同滑块设置不同的成功阈值和处理逻辑
+                        switch(sliderId) {
+                            case 'serverConnection':
+                                // 服务器连接需要达到55%才显示成功
+                                isConnected = parseFloat(this.value) >= 0.55;
+                                successMessage = '服务器连接已成功启动';
+                                errorMessage = '服务器连接已断开';
+                                break;
+                            case 'apiConnection':
+                                // API连接需要达到45%才显示成功
+                                isConnected = parseFloat(this.value) >= 0.45;
+                                successMessage = 'API连接已成功连接';
+                                errorMessage = 'API连接已断开';
+                                break;
+                            case 'jsInjection':
+                                // JavaScript注入特殊处理
+                                isConnected = this.value > 0;
+                                if (isConnected) {
+                                    // 滑动开启，调用注入成功
+                                    successMessage = 'JavaScript注入成功';
+                                    InjectionConfig.injectSuccess();
+                                } else {
+                                    // 滑动关闭，调用重置关闭
+                                    errorMessage = 'JavaScript注入重置';
+                                    InjectionConfig.reset();
+                                }
+                                break;
+                            default:
+                                // 默认逻辑
+                                isConnected = this.value > 0;
+                                successMessage = `${label}已成功连接`;
+                                errorMessage = `${label}已断开连接`;
+                        }
+                        
+                        if (isConnected) {
+                            Utils.showNotification(successMessage, 'success');
+                        } else {
+                            if (sliderId !== 'jsInjection') {
+                                Utils.showNotification(errorMessage, 'error');
+                            }
+                        }
+                    }, 500);
+                });
+            }
+        });
+        
+        document.getElementById('selfRoomMode').addEventListener('change', function() {
+            Config.set('selfRoomMode', this.checked);
+            Utils.showNotification(`自建房模式已${this.checked ? '开启' : '关闭'}`, 'success');
+        });
+        
+        document.getElementById('superMode').addEventListener('change', function() {
+            Config.set('superMode', this.checked);
+            // 如果开启超级模式，自动关闭终极模式
+            if (this.checked) {
+                document.getElementById('ultimateMode').checked = false;
+                Config.set('ultimateMode', false);
+                Utils.showNotification(`超级模式已开启，终极模式已自动关闭`, 'success');
+            } else {
+                Utils.showNotification(`超级模式已关闭`, 'success');
+            }
+        });
+        
+        document.getElementById('ultimateMode').addEventListener('change', function() {
+            Config.set('ultimateMode', this.checked);
+            // 如果开启终极模式，自动关闭超级模式
+            if (this.checked) {
+                document.getElementById('superMode').checked = false;
+                Config.set('superMode', false);
+                Utils.showNotification(`终极模式已开启，超级模式已自动关闭`, 'success');
+            } else {
+                Utils.showNotification(`终极模式已关闭`, 'success');
+            }
+        });
+        
+        document.getElementById('riskLevel').addEventListener('change', function() {
+            Config.set('riskLevel', this.value);
+            // 风险等级中文映射
+            const riskLevelMap = {
+                'low': '安全模式',
+                'normal': '平衡模式',
+                'high': '高胜率模式',
+                'extreme': '极高胜率模式',
+                'ultimate': '终极模式'
+            };
+            const riskLevelName = riskLevelMap[this.value] || this.value;
+            Utils.showNotification(`风险等级已设置为${riskLevelName}`, 'success');
+        });
+        
+        document.getElementById('disguiseRate').addEventListener('input', function() {
+            const value = parseFloat(this.value);
+            document.getElementById('disguiseRateValue').textContent = (value * 100).toFixed(2) + '%';
+            Config.set('disguiseRate', value);
+        });
+        
+        document.getElementById('goodHandProb').addEventListener('input', function() {
+            const value = parseFloat(this.value);
+            document.getElementById('goodHandProbValue').textContent = (value * 100).toFixed(1) + '%';
+            Config.set('goodHandProbability', value);
+        });
+        
+        document.getElementById('jokerProb').addEventListener('input', function() {
+            const value = parseFloat(this.value);
+            document.getElementById('jokerProbValue').textContent = (value * 100).toFixed(0) + '%';
+            Config.set('jokerProbability', value);
+        });
+        
+        document.getElementById('consecutiveLimit').addEventListener('input', function() {
+            const value = parseInt(this.value);
+            document.getElementById('consecutiveLimitValue').textContent = value;
+            Config.set('consecutiveLimit', value);
+        });
+        
+        // 为滑块添加变化结束反馈
+        const sliders = ['disguiseRate', 'goodHandProb', 'jokerProb', 'consecutiveLimit', 'serverConnection', 'apiConnection', 'jsInjection'];
+        sliders.forEach(sliderId => {
+            const slider = document.getElementById(sliderId);
+            if (slider) {
+                slider.addEventListener('change', function() {
+                    let label = '';
+                    switch(sliderId) {
+                        case 'disguiseRate':
+                            label = '伪装概率';
+                            break;
+                        case 'goodHandProb':
+                            label = '好牌概率';
+                            break;
+                        case 'jokerProb':
+                            label = '鬼牌概率';
+                            break;
+                        case 'consecutiveLimit':
+                            label = '连胜概率';
+                            break;
+                        case 'serverConnection':
+                            label = '服务器连接';
+                            break;
+                        case 'apiConnection':
+                            label = 'API连接';
+                            break;
+                        case 'jsInjection':
+                            label = 'JavaScript注入';
+                            break;
+                        default:
+                            label = sliderId;
+                    }
+                    
+                    let valueText = this.value;
+                    if (sliderId === 'disguiseRate' || sliderId === 'goodHandProb' || sliderId === 'jokerProb') {
+                        valueText = (parseFloat(this.value) * 100).toFixed(2) + '%';
+                    }
+                    
+                    Utils.showNotification(`${label}已调整为: ${valueText}`, 'success');
+                });
+            }
+        });
+        
+        // 添加按钮点击时的加载状态
+        const buttons = ['maxWinRateBtn', 'ultimateWinRateBtn', 'resetBtn'];
+        buttons.forEach(btnId => {
+            const btn = document.getElementById(btnId);
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    // 保存原始文本
+                    const originalText = this.textContent;
+                    
+                    // 显示加载状态
+                    this.textContent = '处理中...';
+                    this.disabled = true;
+                    
+                    // 模拟处理延迟
+                    setTimeout(() => {
+                        // 调用对应方法
+                        switch(btnId) {
+                            case 'maxWinRateBtn':
+                                GameAssist.maxWinRateMode();
+                                break;
+                            case 'ultimateWinRateBtn':
+                                GameAssist.ultimateWinRateMode();
+                                break;
+                            case 'resetBtn':
+                                GameAssist.reset();
+                                break;
+                        }
+                        
+                        // 恢复原始状态
+                        this.textContent = originalText;
+                        this.disabled = false;
+                    }, 100);
+                });
+            }
+        });
+        
+        // 初始化UI值
+        document.getElementById('disguiseRateValue').textContent = (Config.get('disguiseRate') * 100).toFixed(2) + '%';
+        document.getElementById('goodHandProbValue').textContent = (Config.get('goodHandProbability') * 100).toFixed(1) + '%';
+        document.getElementById('jokerProbValue').textContent = (Config.get('jokerProbability') * 100).toFixed(0) + '%';
+        document.getElementById('consecutiveLimitValue').textContent = Config.get('consecutiveLimit');
+        
+        // 初始化注入配置模块
+        InjectionConfig.init();
+        
+        // 更新注入状态显示
+        function updateInjectionStatus() {
+            const status = InjectionConfig.getStatus();
+            const statusElement = document.getElementById('injectionStatus');
+            
+            // 更新状态文本
+            let statusText = '';
+            let statusClass = '';
+            
+            switch(status) {
+                case InjectionConfig.STATUS.IDLE:
+                    statusText = '配置重置';
+                    statusClass = 'idle';
+                    break;
+                case InjectionConfig.STATUS.INJECTING:
+                    statusText = '注入中...';
+                    statusClass = 'injecting';
+                    break;
+                case InjectionConfig.STATUS.SUCCESS:
+                    statusText = 'JavaScript配置成功';
+                    statusClass = 'success';
+                    break;
+                case InjectionConfig.STATUS.FAILED:
+                    statusText = 'JavaScript注入连接失败';
+                    statusClass = 'failed';
+                    break;
+                default:
+                    statusText = '未知状态';
+                    statusClass = '';
+            }
+            
+            statusElement.textContent = statusText;
+            statusElement.className = `injection-status ${statusClass}`;
+        }
+        
+        // 更新注入进度显示
+        function updateInjectionProgress() {
+            const progress = InjectionConfig.getProgress();
+            const progressFill = document.getElementById('injectionProgressFill');
+            const progressText = document.getElementById('injectionProgressText');
+            
+            progressFill.style.width = progress + '%';
+            progressText.textContent = progress + '%';
+        }
+        
+        // 绑定注入配置事件
+        function bindInjectionEvents() {
+            // 点击注入成功按钮
+            const oneClickInjectBtn = document.getElementById('oneClickInjectBtn');
+            if (oneClickInjectBtn) {
+                oneClickInjectBtn.addEventListener('click', () => {
+                    try {
+                        // 更新按钮状态
+                        const originalText = oneClickInjectBtn.textContent;
+                        oneClickInjectBtn.textContent = '处理中...';
+                        oneClickInjectBtn.disabled = true;
+                        
+                        // 执行直接注入成功操作
+                        const result = InjectionConfig.injectSuccess();
+                        
+                        // 显示结果
+                        if (result.success) {
+                            Utils.showNotification(result.message, 'success');
+                        } else {
+                            Utils.showNotification(result.message, 'error');
+                        }
+                        
+                        // 恢复按钮状态
+                        oneClickInjectBtn.textContent = originalText;
+                        oneClickInjectBtn.disabled = false;
+                    } catch (error) {
+                        console.error('注入操作失败:', error);
+                        Utils.showNotification('注入操作失败: ' + error.message, 'error');
+                        // 确保按钮状态恢复
+                        oneClickInjectBtn.textContent = 'Javascript注入';
+                        oneClickInjectBtn.disabled = false;
+                    }
+                });
+            }
+            
+            // 点击关闭注入按钮
+            const closeInjectionBtn = document.getElementById('closeInjectionBtn');
+            if (closeInjectionBtn) {
+                closeInjectionBtn.addEventListener('click', () => {
+                    try {
+                        // 更新按钮状态
+                        const originalText = closeInjectionBtn.textContent;
+                        closeInjectionBtn.textContent = '关闭中...';
+                        closeInjectionBtn.disabled = true;
+                        
+                        // 使用安全关闭注入方法
+                        const result = InjectionConfig.closeInjection();
+                        
+                        // 显示结果
+                        if (result.success) {
+                            Utils.showNotification(result.message, 'success');
+                        } else {
+                            Utils.showNotification(result.message, 'error');
+                        }
+                    } catch (error) {
+                        console.error('关闭注入操作失败:', error);
+                        Utils.showNotification('关闭注入操作失败: ' + error.message, 'error');
+                    } finally {
+                        // 恢复按钮状态
+                        closeInjectionBtn.textContent = '点击关闭注入';
+                        closeInjectionBtn.disabled = false;
+                    }
+                });
+            }
+        }
+        
+        // 监听注入配置变化
+        InjectionConfig.addChangeListener((event, data) => {
+            if (event === 'status' || event === 'reset') {
+                updateInjectionStatus();
+            }
+            if (event === 'progress' || event === 'reset') {
+                updateInjectionProgress();
+            }
+        });
+        
+        // 绑定事件
+        bindInjectionEvents();
+        
+        // 初始化状态显示
+        updateInjectionStatus();
+        updateInjectionProgress();
+        
+        // 定期更新状态
+        setInterval(() => {
+            const status = StatusMonitor.getStatus();
+            document.getElementById('connectionStatus').textContent = status.connectionStatus;
+        }, 1000);
+        
+        // 控制状态项显示
+        function updateStatusItemsVisibility() {
+            const apiConnection = Config.get('apiConnection');
+            const miniProgramStatusItem = document.getElementById('miniProgramStatusItem');
+            const winRateStatusItem = document.getElementById('winRateStatusItem');
+            
+            if (apiConnection > 0) {
+                // API连接成功，显示状态项
+                miniProgramStatusItem.style.display = 'flex';
+                winRateStatusItem.style.display = 'flex';
+            } else {
+                // API连接断开，隐藏状态项
+                miniProgramStatusItem.style.display = 'none';
+                winRateStatusItem.style.display = 'none';
+            }
+        }
+        
+        // 初始检查API连接状态
+        updateStatusItemsVisibility();
+        
+        // 监听API连接状态变化
+        Config.addChangeListener((key, value) => {
+            if (key === 'apiConnection' || key === 'multiple') {
+                updateStatusItemsVisibility();
+            }
+        });
+    </script>
+</body>
+</html>
